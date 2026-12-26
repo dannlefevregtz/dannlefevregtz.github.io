@@ -31,7 +31,7 @@
         <span class="brand-badge" aria-hidden="true">🌭</span>
         <span class="brand-text">Mundo <strong>Salchicha</strong></span>
       </a>
-      <nav class="nav-links" aria-label="Navegación principal">
+      <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
         <a href="#vip">Estrella VIP</a>
         <a href="#estirador">Estirador</a>
         <a href="#juego">Mini-Juego</a>
@@ -44,7 +44,11 @@
           🔊
         </button>
         <button id="rainBtn" class="btn btn-primary btn-sm">
-          ✨ ¡Lluvia Salchicha!
+          <span class="rain-icon" aria-hidden="true">✨</span>
+          <span class="rain-label">¡Lluvia Salchicha!</span>
+        </button>
+        <button id="menuToggle" class="btn-icon menu-toggle" title="Abrir menú" aria-expanded="false" aria-controls="navLinks">
+          ☰
         </button>
       </div>
     </div>
@@ -205,34 +209,36 @@
           </div>
 
           <div class="stretcher-stage" id="stretcherStage">
-            <div class="stretch-dog" id="stretchDog">
-              <!-- Parte trasera -->
-              <div class="sd-back">
-                <div class="sd-tail"></div>
-                <div class="sd-rump"></div>
-                <div class="sd-leg sd-leg-1"></div>
-                <div class="sd-leg sd-leg-2"></div>
-              </div>
-              <!-- Cuerpo elástico -->
-              <div class="sd-middle" id="sdMiddle">
-                <span class="sd-belly-text" id="sdBellyText">SALCHICHA</span>
-              </div>
-              <!-- Parte delantera -->
-              <div class="sd-front">
-                <div class="sd-collar">
-                  <span class="sd-tag"></span>
+            <div class="stretch-dog-scroller">
+              <div class="stretch-dog" id="stretchDog">
+                <!-- Parte trasera -->
+                <div class="sd-back">
+                  <div class="sd-tail"></div>
+                  <div class="sd-rump"></div>
+                  <div class="sd-leg sd-leg-1"></div>
+                  <div class="sd-leg sd-leg-2"></div>
                 </div>
-                <div class="sd-chest"></div>
-                <div class="sd-head">
-                  <div class="sd-ear"></div>
-                  <div class="sd-brow"></div>
-                  <div class="sd-eye"></div>
-                  <div class="sd-snout">
-                    <div class="sd-nose"></div>
+                <!-- Cuerpo elástico -->
+                <div class="sd-middle" id="sdMiddle">
+                  <span class="sd-belly-text" id="sdBellyText">SALCHICHA</span>
+                </div>
+                <!-- Parte delantera -->
+                <div class="sd-front">
+                  <div class="sd-collar">
+                    <span class="sd-tag"></span>
                   </div>
+                  <div class="sd-chest"></div>
+                  <div class="sd-head">
+                    <div class="sd-ear"></div>
+                    <div class="sd-brow"></div>
+                    <div class="sd-eye"></div>
+                    <div class="sd-snout">
+                      <div class="sd-nose"></div>
+                    </div>
+                  </div>
+                  <div class="sd-leg sd-leg-3"></div>
+                  <div class="sd-leg sd-leg-4"></div>
                 </div>
-                <div class="sd-leg sd-leg-3"></div>
-                <div class="sd-leg sd-leg-4"></div>
               </div>
             </div>
           </div>

@@ -91,6 +91,26 @@ soundToggle.addEventListener('click', () => {
   if (soundEnabled) playPop(600);
 });
 
+// ===== MENÚ MÓVIL =====
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+
+if (menuToggle && navLinks) {
+  menuToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+    menuToggle.textContent = isOpen ? '✕' : '☰';
+  });
+
+  navLinks.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.textContent = '☰';
+    });
+  });
+}
+
 // ===== BARRA DE PROGRESO SALCHICHA AL HACER SCROLL =====
 const scrollBody = document.getElementById('scrollBody');
 
@@ -461,6 +481,7 @@ document.querySelectorAll('.flip-card').forEach((card) => {
 // ===== MINI-JUEGO: ¡ATRAPA LAS CROQUETAS! =====
 const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
+const canvasWrapper = canvas.parentElement;
 const gameOverlay = document.getElementById('gameOverlay');
 const startGameBtn = document.getElementById('startGameBtn');
 const overlayEmoji = document.getElementById('overlayEmoji');
@@ -477,11 +498,15 @@ let bestScore = Number(localStorage.getItem('salchicha_best_score') || 0);
 gameBestEl.textContent = bestScore;
 highScoreStat.textContent = `${bestScore} pts`;
 
+let viewW = 760;
+let viewH = 420;
+let baseDogWidth = 108;
+
 const gameState = {
   running: false,
   score: 0,
   lives: 3,
-  dogX: canvas.width / 2,
+  dogX: 380,
   dogWidth: 108,
   dogFacing: 1,
   speed: 6.5,
@@ -492,6 +517,41 @@ const gameState = {
   lastTime: 0,
   animId: null
 };
+
+function resizeGameCanvas() {
+  const rect = canvasWrapper.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+
+  const prevW = viewW || rect.width;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  viewW = Math.round(rect.width);
+  viewH = Math.round(rect.height);
+
+  canvas.width = Math.round(viewW * dpr);
+  canvas.height = Math.round(viewH * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  const isCompact = viewW < 500;
+  baseDogWidth = isCompact ? 82 : 108;
+  gameState.speed = isCompact ? 5.2 : 6.8;
+
+  // Mantener la posición relativa del perro al rotar o redimensionar
+  const ratioX = prevW > 0 ? gameState.dogX / prevW : 0.5;
+  const maxDogW = Math.max(baseDogWidth + 40, viewW * 0.52);
+  gameState.dogWidth = Math.min(maxDogW, Math.max(baseDogWidth, gameState.dogWidth));
+  const margin = gameState.dogWidth / 2 + 22;
+  gameState.dogX = Math.max(margin, Math.min(viewW - margin, ratioX * viewW));
+
+  if (!gameState.running) {
+    drawGameBackground();
+    drawGameDog();
+  }
+}
+
+window.addEventListener('resize', resizeGameCanvas);
+window.addEventListener('orientationchange', () => setTimeout(resizeGameCanvas, 120));
+window.addEventListener('load', resizeGameCanvas);
 
 const itemTypes = [
   { emoji: '🦴', points: 10, good: true, speed: 3.1, weight: 40 },
@@ -512,10 +572,11 @@ function pickItemType() {
 }
 
 function resetGame() {
+  resizeGameCanvas();
   gameState.score = 0;
   gameState.lives = 3;
-  gameState.dogX = canvas.width / 2;
-  gameState.dogWidth = 108;
+  gameState.dogX = viewW / 2;
+  gameState.dogWidth = baseDogWidth;
   gameState.dogFacing = 1;
   gameState.items = [];
   gameState.particles = [];
@@ -527,7 +588,7 @@ function updateHud() {
   gameScoreEl.textContent = gameState.score;
   gameBestEl.textContent = bestScore;
   highScoreStat.textContent = `${bestScore} pts`;
-  const meters = (1 + (gameState.dogWidth - 108) / 45).toFixed(1);
+  const meters = (1 + Math.max(0, gameState.dogWidth - baseDogWidth) / 40).toFixed(1);
   gameLengthEl.textContent = `${meters} m`;
   gameLivesEl.textContent = gameState.lives > 0 ? '❤️'.repeat(gameState.lives) : '💔';
 }
@@ -544,24 +605,27 @@ function spawnParticles(x, y, text, color) {
 }
 
 function drawGameBackground() {
+  const grassH = Math.max(52, Math.round(viewH * 0.15));
+
   // Cielo
-  const sky = ctx.createLinearGradient(0, 0, 0, canvas.height - 64);
+  const sky = ctx.createLinearGradient(0, 0, 0, viewH - grassH);
   sky.addColorStop(0, '#D4F0FF');
   sky.addColorStop(1, '#FFF8EE');
   ctx.fillStyle = sky;
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fillRect(0, 0, viewW, viewH);
 
-  // Nubes
+  // Nubes proporcionales
   ctx.fillStyle = 'rgba(255,255,255,0.85)';
-  drawCloud(110, 70, 26);
-  drawCloud(390, 52, 32);
-  drawCloud(640, 82, 24);
+  const cloudScale = viewW < 480 ? 0.72 : 1;
+  drawCloud(viewW * 0.16, viewH * 0.16, 24 * cloudScale);
+  drawCloud(viewW * 0.52, viewH * 0.12, 28 * cloudScale);
+  drawCloud(viewW * 0.82, viewH * 0.2, 22 * cloudScale);
 
   // Pasto
   ctx.fillStyle = '#84C97A';
-  ctx.fillRect(0, canvas.height - 64, canvas.width, 64);
+  ctx.fillRect(0, viewH - grassH, viewW, grassH);
   ctx.fillStyle = '#6BB861';
-  ctx.fillRect(0, canvas.height - 64, canvas.width, 10);
+  ctx.fillRect(0, viewH - grassH, viewW, 9);
 }
 
 function drawCloud(x, y, r) {
@@ -573,14 +637,16 @@ function drawCloud(x, y, r) {
 }
 
 function drawGameDog() {
-  const w = gameState.dogWidth;
+  const grassH = Math.max(52, Math.round(viewH * 0.15));
+  const scale = viewW < 480 ? 0.84 : 1;
+  const w = gameState.dogWidth / scale;
   const x = gameState.dogX;
-  const y = canvas.height - 72;
+  const y = viewH - grassH - 6;
   const dir = gameState.dogFacing;
 
   ctx.save();
   ctx.translate(x, y);
-  ctx.scale(dir, 1);
+  ctx.scale(dir * scale, scale);
 
   // Sombra
   ctx.fillStyle = 'rgba(43, 24, 16, 0.16)';
@@ -708,19 +774,20 @@ function gameLoop(timestamp) {
     gameState.dogFacing = 1;
   }
 
-  const margin = gameState.dogWidth / 2 + 24;
-  gameState.dogX = Math.max(margin, Math.min(canvas.width - margin, gameState.dogX));
+  const margin = gameState.dogWidth / 2 + 22;
+  gameState.dogX = Math.max(margin, Math.min(viewW - margin, gameState.dogX));
 
   // Generación de objetos
   gameState.spawnTimer += dt;
-  const spawnInterval = Math.max(22, 46 - Math.floor(gameState.score / 25));
+  const spawnInterval = Math.max(24, 48 - Math.floor(gameState.score / 25));
   if (gameState.spawnTimer >= spawnInterval) {
     gameState.spawnTimer = 0;
     const type = pickItemType();
+    const speedScale = viewH / 420;
     gameState.items.push({
-      x: 36 + Math.random() * (canvas.width - 72),
+      x: 28 + Math.random() * Math.max(40, viewW - 56),
       y: -24,
-      speed: type.speed + Math.min(2.6, gameState.score / 180),
+      speed: (type.speed + Math.min(2.4, gameState.score / 180)) * speedScale,
       ...type
     });
   }
@@ -729,14 +796,17 @@ function gameLoop(timestamp) {
   drawGameBackground();
 
   // Actualizar y dibujar ítems
-  ctx.font = '32px sans-serif';
+  const itemFontSize = viewW < 480 ? 28 : 32;
+  ctx.font = `${itemFontSize}px sans-serif`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
 
-  const dogTop = canvas.height - 96;
-  const dogBottom = canvas.height - 46;
-  const dogLeft = gameState.dogX - gameState.dogWidth / 2 - 10;
+  const grassH = Math.max(52, Math.round(viewH * 0.15));
+  const dogTop = viewH - grassH - 34;
+  const dogBottom = viewH - grassH + 16;
+  const dogLeft = gameState.dogX - gameState.dogWidth / 2 - 12;
   const dogRight = gameState.dogX + gameState.dogWidth / 2 + 18;
+  const maxDogW = Math.max(baseDogWidth + 40, viewW * 0.52);
 
   for (let i = gameState.items.length - 1; i >= 0; i--) {
     const item = gameState.items[i];
@@ -747,7 +817,7 @@ function gameLoop(timestamp) {
     if (item.y >= dogTop && item.y <= dogBottom && item.x >= dogLeft && item.x <= dogRight) {
       if (item.good) {
         gameState.score += item.points;
-        gameState.dogWidth = Math.min(270, gameState.dogWidth + 6);
+        gameState.dogWidth = Math.min(maxDogW, gameState.dogWidth + 5);
         spawnParticles(item.x, item.y - 10, `+${item.points}`, '#3A9D78');
         playPop(560 + item.points * 6);
       } else {
@@ -765,7 +835,7 @@ function gameLoop(timestamp) {
       continue;
     }
 
-    if (item.y > canvas.height + 30) {
+    if (item.y > viewH + 30) {
       gameState.items.splice(i, 1);
     }
   }
@@ -773,7 +843,7 @@ function gameLoop(timestamp) {
   drawGameDog();
 
   // Partículas flotantes
-  ctx.font = 'bold 20px Fredoka, sans-serif';
+  ctx.font = `bold ${viewW < 480 ? 17 : 20}px Fredoka, sans-serif`;
   for (let i = gameState.particles.length - 1; i >= 0; i--) {
     const p = gameState.particles[i];
     p.y += p.vy * dt;
@@ -823,21 +893,25 @@ window.addEventListener('keyup', (e) => {
 function moveDogToPointer(clientX) {
   if (!gameState.running) return;
   const rect = canvas.getBoundingClientRect();
-  const scaleX = canvas.width / rect.width;
-  const targetX = (clientX - rect.left) * scaleX;
-  if (Math.abs(targetX - gameState.dogX) > 3) {
-    gameState.dogFacing = targetX > gameState.dogX ? 1 : -1;
-    gameState.dogX = targetX;
+  const targetX = clientX - rect.left;
+  const margin = gameState.dogWidth / 2 + 22;
+  const clampedX = Math.max(margin, Math.min(viewW - margin, targetX));
+  if (Math.abs(clampedX - gameState.dogX) > 2) {
+    gameState.dogFacing = clampedX > gameState.dogX ? 1 : -1;
+    gameState.dogX = clampedX;
   }
 }
 
 canvas.addEventListener('pointermove', (e) => {
-  if (e.pointerType === 'mouse' || e.buttons > 0) {
+  if (e.pointerType === 'mouse' || e.buttons > 0 || e.pointerType === 'touch') {
     moveDogToPointer(e.clientX);
   }
 });
 
 canvas.addEventListener('pointerdown', (e) => {
+  if (canvas.setPointerCapture) {
+    try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+  }
   moveDogToPointer(e.clientX);
 });
 
@@ -856,11 +930,11 @@ function bindHoldButton(button, key) {
   button.addEventListener('pointerup', stop);
   button.addEventListener('pointerleave', stop);
   button.addEventListener('pointercancel', stop);
+  button.addEventListener('contextmenu', (e) => e.preventDefault());
 }
 
 bindHoldButton(btnLeft, 'left');
 bindHoldButton(btnRight, 'right');
 
-// Dibujo inicial del escenario del juego
-drawGameBackground();
-drawGameDog();
+// Inicializar dimensiones y dibujo del escenario del juego
+resizeGameCanvas();

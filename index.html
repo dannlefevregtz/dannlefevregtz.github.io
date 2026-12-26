@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mundo Salchicha — El Reino de los Perros Largos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Barra de progreso salchicha que se estira al hacer scroll -->
+  <div class="scroll-dachshund-track" aria-hidden="true">
+    <div class="scroll-dachshund-tail"></div>
+    <div class="scroll-dachshund-body" id="scrollBody"></div>
+    <div class="scroll-dachshund-head" id="scrollHead">
+      <span class="mini-ear"></span>
+      <span class="mini-eye"></span>
+      <span class="mini-nose"></span>
+    </div>
+  </div>
+
+  <!-- Contenedor de lluvia de salchichas -->
+  <div id="rainContainer" class="rain-container" aria-hidden="true"></div>
+
+  <!-- Navegación -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#inicio" class="brand">
+        <span class="brand-badge" aria-hidden="true">🌭</span>
+        <span class="brand-text">Mundo <strong>Salchicha</strong></span>
+      </a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#vip">Estrella VIP</a>
+        <a href="#estirador">Estirador</a>
+        <a href="#juego">Mini-Juego</a>
+        <a href="#modos">Modos</a>
+        <a href="#nombres">Nombres</a>
+        <a href="#datos">Curiosidades</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="soundToggle" class="btn-icon" title="Activar o silenciar sonidos" aria-pressed="true">
+          🔊
+        </button>
+        <button id="rainBtn" class="btn btn-primary btn-sm">
+          ✨ ¡Lluvia Salchicha!
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="inicio" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="pill-tag">🐾 100% Patitas Cortas • 200% Actitud</span>
+          <h1>
+            Pequeñas patitas,<br />
+            <span class="highlight">enorme personalidad.</span>
+          </h1>
+          <p class="hero-subtitle">
+            Bienvenido al rincón más largo de internet. Estira a nuestro salchicha hasta el infinito,
+            atrapa croquetas en el mini-juego y descubre por qué los dachshund dominan el sofá y nuestros corazones.
+          </p>
+          <div class="hero-cta">
+            <a href="#estirador" class="btn btn-primary">🌭 Estirar al Salchicha</a>
+            <a href="#juego" class="btn btn-secondary">🎮 Jugar Ahora</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-chip">
+              <strong id="barkCounter">0</strong>
+              <span>Ladridos dados</span>
+            </div>
+            <div class="stat-chip">
+              <strong id="bestStretchStat">45 cm</strong>
+              <span>Récord de largo</span>
+            </div>
+            <div class="stat-chip">
+              <strong id="highScoreStat">0 pts</strong>
+              <span>Mejor puntaje</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-stage">
+          <div class="speech-bubble" id="heroBubble">¡Haz clic en mí para saludar! 🐾</div>
+          <div class="hero-dog-card" id="heroDogBtn" role="button" tabindex="0" aria-label="Acariciar al perro salchicha">
+            <!-- Ilustración SVG interactiva de perro salchicha -->
+            <svg class="hero-dog-svg" viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg">
+              <!-- Sombra -->
+              <ellipse cx="180" cy="192" rx="125" ry="16" fill="#E9D3B8" />
+              <!-- Cola animada -->
+              <path class="dog-tail" d="M62 126 Q32 95 45 78" fill="none" stroke="#6B3A1E" stroke-width="12" stroke-linecap="round" />
+              <!-- Patas traseras -->
+              <rect x="78" y="148" width="20" height="40" rx="10" fill="#542B14" />
+              <ellipse cx="92" cy="187" rx="14" ry="8" fill="#542B14" />
+              <rect x="104" y="150" width="20" height="38" rx="10" fill="#7D4424" />
+              <ellipse cx="118" cy="187" rx="14" ry="8" fill="#7D4424" />
+              <!-- Patas delanteras -->
+              <rect x="215" y="150" width="20" height="38" rx="10" fill="#542B14" />
+              <ellipse cx="229" cy="187" rx="14" ry="8" fill="#542B14" />
+              <rect x="240" y="148" width="20" height="40" rx="10" fill="#7D4424" />
+              <ellipse cx="254" cy="187" rx="14" ry="8" fill="#7D4424" />
+              <!-- Cuerpo largo -->
+              <rect x="60" y="106" width="210" height="58" rx="29" fill="#8C4B27" />
+              <!-- Panza clara -->
+              <path d="M90 154 Q165 166 240 154 L235 164 Q165 174 95 164 Z" fill="#C97B48" opacity="0.65" />
+              <!-- Collar rojo con plaquita dorada -->
+              <rect x="244" y="101" width="16" height="56" rx="8" fill="#E85D4A" transform="rotate(-12 252 129)" />
+              <circle cx="262" cy="148" r="9" fill="#F4B942" stroke="#D99B26" stroke-width="2" />
+              <!-- Cabeza -->
+              <ellipse cx="282" cy="98" rx="38" ry="32" fill="#8C4B27" />
+              <!-- Hocico largo -->
+              <ellipse cx="318" cy="108" rx="26" ry="16" fill="#A85A2A" />
+              <!-- Nariz -->
+              <ellipse cx="341" cy="103" rx="9" ry="7" fill="#2B1810" />
+              <ellipse cx="339" cy="101" rx="3" ry="2" fill="#FFFFFF" opacity="0.6" />
+              <!-- Sonrisa -->
+              <path d="M312 117 Q324 126 334 118" fill="none" stroke="#2B1810" stroke-width="3" stroke-linecap="round" />
+              <!-- Lengüita -->
+              <path class="dog-tongue" d="M320 121 Q324 134 329 121 Z" fill="#FF7B89" />
+              <!-- Ceja tierna -->
+              <ellipse cx="294" cy="82" rx="6" ry="3.5" fill="#E39D6B" transform="rotate(-10 294 82)" />
+              <!-- Ojo con parpadeo -->
+              <g class="dog-eye">
+                <circle cx="296" cy="94" r="7" fill="#2B1810" />
+                <circle cx="298" cy="91.5" r="2.5" fill="#FFFFFF" />
+              </g>
+              <!-- Oreja larga y caída -->
+              <path class="dog-ear" d="M266 86 Q240 105 246 144 Q256 156 270 144 Q280 120 276 88 Z" fill="#5C2E14" />
+              <!-- Mejilla sonrojada -->
+              <ellipse cx="305" cy="109" rx="7" ry="4" fill="#FF8C82" opacity="0.55" />
+            </svg>
+            <span class="tap-hint">👆 ¡Tócame para ladrar!</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESTRELLA VIP (FOTO REAL) -->
+    <section id="vip" class="section vip-section">
+      <div class="container">
+        <div class="vip-card">
+          <div class="vip-photo-stage" id="vipPhotoStage">
+            <span class="vip-crown" aria-hidden="true">👑</span>
+            <img
+              src="Aparicio.jpeg"
+              alt="Aparicio, el perro salchicha estrella VIP"
+              class="vip-photo"
+              id="vipPhoto"
+            />
+            <div class="vip-flash" id="vipFlash" aria-hidden="true"></div>
+          </div>
+
+          <div class="vip-info">
+            <span class="pill-tag vip-pill">⭐ Estrella Oficial de la Página</span>
+            <h2>Aparicio: El Salchicha más Fotogénico del Reino</h2>
+            <p class="vip-desc">
+              Elegancia en negro y fuego, mirada de “¿me vas a dar de tu comida?” y porte de celebridad.
+              Dale un premio a Aparicio o tómale una foto con flash para celebrar a nuestra estrella.
+            </p>
+
+            <div class="vip-badges">
+              <div class="vip-stat">
+                <strong id="vipTreatCount">0</strong>
+                <span>Premios recibidos 🦴</span>
+              </div>
+              <div class="vip-stat">
+                <strong>1000/10</strong>
+                <span>Nivel de ternura 💛</span>
+              </div>
+            </div>
+
+            <div class="vip-actions">
+              <button id="vipTreatBtn" class="btn btn-secondary">🦴 Dar Premio</button>
+              <button id="vipFlashBtn" class="btn btn-primary">📸 ¡Foto con Flash!</button>
+            </div>
+            <p class="vip-reaction" id="vipReaction" aria-live="polite">Esperando su primer premio…</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESTIRADOR INTERACTIVO -->
+    <section id="estirador" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">🔬 Laboratorio Salchicha</span>
+          <h2>El Estirador de Salchichas</h2>
+          <p>¿Qué tan largo puede llegar a ser un perro salchicha? Mueve el control y descubre su verdadera forma.</p>
+        </div>
+
+        <div class="stretcher-card">
+          <div class="stretcher-top">
+            <div>
+              <span class="badge-level" id="stretchRank">Mini Salchicha</span>
+              <h3 id="stretchLength">45 cm de pura ternura</h3>
+            </div>
+            <div class="stretcher-buttons">
+              <button id="stretchReset" class="btn btn-ghost btn-sm">↺ Normal</button>
+              <button id="stretchMax" class="btn btn-primary btn-sm">🚀 ¡Modo Infinito!</button>
+            </div>
+          </div>
+
+          <div class="stretcher-stage" id="stretcherStage">
+            <div class="stretch-dog" id="stretchDog">
+              <!-- Parte trasera -->
+              <div class="sd-back">
+                <div class="sd-tail"></div>
+                <div class="sd-rump"></div>
+                <div class="sd-leg sd-leg-1"></div>
+                <div class="sd-leg sd-leg-2"></div>
+              </div>
+              <!-- Cuerpo elástico -->
+              <div class="sd-middle" id="sdMiddle">
+                <span class="sd-belly-text" id="sdBellyText">SALCHICHA</span>
+              </div>
+              <!-- Parte delantera -->
+              <div class="sd-front">
+                <div class="sd-collar">
+                  <span class="sd-tag"></span>
+                </div>
+                <div class="sd-chest"></div>
+                <div class="sd-head">
+                  <div class="sd-ear"></div>
+                  <div class="sd-brow"></div>
+                  <div class="sd-eye"></div>
+                  <div class="sd-snout">
+                    <div class="sd-nose"></div>
+                  </div>
+                </div>
+                <div class="sd-leg sd-leg-3"></div>
+                <div class="sd-leg sd-leg-4"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="slider-wrap">
+            <label for="stretchSlider" class="sr-only">Longitud del perro salchicha</label>
+            <span class="slider-end">🐾 Corto</span>
+            <input type="range" id="stretchSlider" min="45" max="420" value="45" />
+            <span class="slider-end">🛸 Cósmico</span>
+          </div>
+
+          <p class="stretch-fact" id="stretchFact">
+            Un dachshund estándar adulto mide alrededor de 45 a 60 cm de largo… ¡pero en nuestros corazones mide kilómetros!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MINI-JUEGO -->
+    <section id="juego" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">🎮 Arcade Perruno</span>
+          <h2>¡Atrapa las Croquetas!</h2>
+          <p>
+            Mueve a <strong>Pancho el Salchicha</strong> para atrapar salchichas, huesos y queso.
+            ¡Cada bocado lo hace crecer más largo! Evita las burbujas de baño y las aspiradoras.
+          </p>
+        </div>
+
+        <div class="game-shell">
+          <div class="game-hud">
+            <div class="hud-item">
+              <span>Puntaje</span>
+              <strong id="gameScore">0</strong>
+            </div>
+            <div class="hud-item">
+              <span>Récord</span>
+              <strong id="gameBest">0</strong>
+            </div>
+            <div class="hud-item">
+              <span>Largo</span>
+              <strong id="gameLength">1.0 m</strong>
+            </div>
+            <div class="hud-item">
+              <span>Vidas</span>
+              <strong id="gameLives">❤️❤️❤️</strong>
+            </div>
+          </div>
+
+          <div class="canvas-wrapper">
+            <canvas id="gameCanvas" width="760" height="420" aria-label="Mini-juego Atrapa las Croquetas"></canvas>
+            <div class="game-overlay" id="gameOverlay">
+              <div class="overlay-card">
+                <div class="overlay-emoji" id="overlayEmoji">🌭</div>
+                <h3 id="overlayTitle">¿Listo para la merienda?</h3>
+                <p id="overlayDesc">
+                  Usa las flechas <strong>← →</strong>, teclas <strong>A / D</strong>, o desliza el ratón/dedo dentro del tablero.
+                </p>
+                <div class="legend-row">
+                  <span>🌭 +20 pts</span>
+                  <span>🦴 +10 pts</span>
+                  <span>🧀 +30 pts</span>
+                  <span>🫧 / 🧹 ¡Evítalos!</span>
+                </div>
+                <button id="startGameBtn" class="btn btn-primary">▶ ¡Empezar a Jugar!</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controles táctiles para móvil -->
+          <div class="touch-controls">
+            <button id="btnLeft" class="btn btn-secondary" aria-label="Mover a la izquierda">⬅️ Izquierda</button>
+            <button id="btnRight" class="btn btn-secondary" aria-label="Mover a la derecha">Derecha ➡️</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOS 6 MODOS DEL SALCHICHA -->
+    <section id="modos" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">🎭 Manual de Comportamiento</span>
+          <h2>Los 6 Modos del Perro Salchicha</h2>
+          <p>Haz clic en cualquier modo para ver su nivel de drama y su técnica secreta.</p>
+        </div>
+
+        <div class="modes-grid" id="modesGrid">
+          <!-- Generado dinámicamente por JS para interactividad fluida -->
+        </div>
+
+        <div class="mode-detail" id="modeDetail" aria-live="polite">
+          <div class="mode-detail-icon" id="modeDetailIcon">🛌</div>
+          <div class="mode-detail-body">
+            <h3 id="modeDetailTitle">Modo Burrito de Cobija</h3>
+            <p id="modeDetailDesc">
+              Aunque haga 35°C, un perro salchicha excavará hasta quedar 100% envuelto en una manta con solo la nariz afuera.
+            </p>
+            <div class="drama-meter">
+              <span>Nivel de Drama:</span>
+              <div class="drama-bar">
+                <div class="drama-fill" id="dramaFill" style="width: 85%;"></div>
+              </div>
+              <strong id="dramaValue">85%</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GENERADOR DE NOMBRES -->
+    <section id="nombres" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">🏷️ Registro Civil Salchicha</span>
+          <h2>Bautiza a tu Perro Salchicha</h2>
+          <p>Elige un estilo y descubre el nombre perfecto junto con su certificado de personalidad.</p>
+        </div>
+
+        <div class="namer-card">
+          <div class="category-pills" role="tablist" aria-label="Categoría de nombres">
+            <button class="pill active" data-cat="comida">🌭 Comida</button>
+            <button class="pill" data-cat="realeza">👑 Realeza</button>
+            <button class="pill" data-cat="clasicos">🐾 Clásicos</button>
+            <button class="pill" data-cat="epicos">⚡ Épicos</button>
+          </div>
+
+          <div class="name-result" id="nameResult">
+            <span class="name-label">Nombre Oficial</span>
+            <h3 id="generatedName">Don Chorizo</h3>
+            <p id="generatedBio">
+              Especialista en detectar bolsas de papitas a 400 metros. 80% siesta, 20% ladrarle a la sombra del cartero.
+            </p>
+            <div class="trait-tags" id="generatedTraits">
+              <span>🛌 Rey del Sofá</span>
+              <span>🧀 Fan del Queso</span>
+              <span>🔊 Ladrido Turbo</span>
+            </div>
+          </div>
+
+          <button id="generateNameBtn" class="btn btn-primary">🎲 Generar Otro Nombre</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CURIOSIDADES (TARJETAS QUE SE VOLTEAN) -->
+    <section id="datos" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">📚 Salchicha-Pedia</span>
+          <h2>Datos Curiosos (¡Toca las tarjetas!)</h2>
+          <p>Pequeños por fuera, gigantes en historia. Voltea cada tarjeta para revelar el secreto.</p>
+        </div>
+
+        <div class="facts-grid">
+          <button class="flip-card" type="button">
+            <div class="flip-inner">
+              <div class="flip-front">
+                <span class="fact-emoji">🦡</span>
+                <h3>¿Qué significa "Dachshund"?</h3>
+                <span class="flip-hint">Toca para voltear ↻</span>
+              </div>
+              <div class="flip-back">
+                <p>En alemán significa literalmente <strong>"perro tejón"</strong> (<em>Dachs</em> = tejón, <em>Hund</em> = perro). Su forma alargada les permitía entrar en madrigueras subterráneas.</p>
+              </div>
+            </div>
+          </button>
+
+          <button class="flip-card" type="button">
+            <div class="flip-inner">
+              <div class="flip-front">
+                <span class="fact-emoji">🏅</span>
+                <h3>¡Primera mascota olímpica!</h3>
+                <span class="flip-hint">Toca para voltear ↻</span>
+              </div>
+              <div class="flip-back">
+                <p>En los Juegos Olímpicos de Múnich 1972, un colorido perro salchicha llamado <strong>Waldi</strong> se convirtió en la primera mascota oficial de la historia olímpica.</p>
+              </div>
+            </div>
+          </button>
+
+          <button class="flip-card" type="button">
+            <div class="flip-inner">
+              <div class="flip-front">
+                <span class="fact-emoji">📢</span>
+                <h3>Ladrido de perro gigante</h3>
+                <span class="flip-hint">Toca para voltear ↻</span>
+              </div>
+              <div class="flip-back">
+                <p>Tienen un pecho sorprendentemente profundo que actúa como caja de resonancia. ¡Por eso su ladrido suena como el de un perro cinco veces más grande!</p>
+              </div>
+            </div>
+          </button>
+
+          <button class="flip-card" type="button">
+            <div class="flip-inner">
+              <div class="flip-front">
+                <span class="fact-emoji">🎨</span>
+                <h3>Musas de Picasso y Warhol</h3>
+                <span class="flip-hint">Toca para voltear ↻</span>
+              </div>
+              <div class="flip-back">
+                <p>Pablo Picasso tenía un salchicha llamado <strong>Lump</strong> que aparece en decenas de sus obras, y Andy Warhol era inseparable de sus dachshunds Archie y Amos.</p>
+              </div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>Hecho con 💛, croquetas y mucho amor por los perros salchicha.</p>
+      <button id="footerBarkBtn" class="btn btn-ghost btn-sm">🐾 ¡Un último guau!</button>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
